@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初中数学 · Interactive</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <button id="sidebar-toggle" aria-label="Toggle sidebar">&#9776;</button>
+        <aside id="sidebar">
+            <div id="sidebar-header">
+                <h1>初中数学 · Interactive</h1>
+                <p class="author">人教版 · 中国课标体系</p>
+                <div id="progress-container">
+                    <div id="progress-bar"><div id="progress-fill"></div></div>
+                    <span id="progress-text">0%</span>
+                </div>
+            </div>
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="搜索章节...">
+            </div>
+            <nav id="chapter-nav"></nav>
+            <div id="sidebar-footer">
+                <p class="copyright-notice" style="font-size:0.7rem;color:#888;margin-top:12px;text-align:center;">&copy; 2026 Hengzhe Zhao · AGPL-3.0 &amp; Commercial</p>
+                <button id="reset-progress">重置进度</button>
+            </div>
+        </aside>
+        <main id="main-content">
+            <div id="welcome-screen">
+                <div class="welcome-hero">
+                    <h1>初中数学 · Interactive</h1>
+                    <h2>从数与式到函数与几何，交互式探索数学世界</h2>
+                    <p class="welcome-description">
+                        基于人教版初中数学课标体系，通过可视化与交互动画，
+                        让抽象的数学概念变得直观生动。拖拽、滑动、探索，数学从未如此有趣！
+                    </p>
+                </div>
+                <div class="roadmap">
+                    <h3>学习路线图</h3>
+                    <div class="roadmap-parts">
+                        <div class="roadmap-part">
+                            <h4>Part A: 数与式</h4>
+                            <ul>
+                                <li>Ch 0: 有理数</li>
+                                <li>Ch 1: 实数</li>
+                                <li>Ch 2: 整式与因式分解</li>
+                                <li>Ch 3: 分式与根式</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part B: 方程与不等式</h4>
+                            <ul>
+                                <li>Ch 4: 一元一次方程</li>
+                                <li>Ch 5: 二元一次方程组</li>
+                                <li>Ch 6: 一元一次不等式</li>
+                                <li>Ch 7: 一元二次方程</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part C: 函数</h4>
+                            <ul>
+                                <li>Ch 8: 平面直角坐标系</li>
+                                <li>Ch 9: 一次函数</li>
+                                <li>Ch 10: 反比例函数</li>
+                                <li>Ch 11: 二次函数</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part D: 几何</h4>
+                            <ul>
+                                <li>Ch 12: 线与角</li>
+                                <li>Ch 13: 三角形</li>
+                                <li>Ch 14: 勾股定理</li>
+                                <li>Ch 15: 四边形</li>
+                                <li>Ch 16: 相似与三角函数</li>
+                                <li>Ch 17: 圆</li>
+                            </ul>
+                        </div>
+                        <div class="roadmap-part">
+                            <h4>Part E: 变换与数据</h4>
+                            <ul>
+                                <li>Ch 18: 图形变换</li>
+                                <li>Ch 19: 统计</li>
+                                <li>Ch 20: 概率</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p class="welcome-start">从侧边栏选择一个章节开始你的数学之旅！</p>
+            </div>
+            <div id="chapter-content" style="display:none;">
+                <div id="chapter-header">
+                    <div id="chapter-number-badge"></div>
+                    <h1 id="chapter-title"></h1>
+                    <p id="chapter-subtitle"></p>
+                </div>
+                <div id="section-tabs"></div>
+                <article id="section-content"></article>
+                <div id="exercises-panel" style="display:none;">
+                    <h3>练习时间！</h3>
+                    <div id="exercises-list"></div>
+                </div>
+                <div id="chapter-nav-buttons">
+                    <button id="prev-btn" disabled>&larr; 上一节</button>
+                    <span id="section-indicator"></span>
+                    <button id="next-btn">下一节 &rarr;</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="viz-engine.js"></script>
+
+    <!-- Chapter manifest for lazy loading -->
+    <script>
+    window.CHAPTER_MANIFEST = [
+        {number:0,  id:'ch00', title:'有理数',           file:'ch00-rational-numbers'},
+        {number:1,  id:'ch01', title:'实数',             file:'ch01-real-numbers'},
+        {number:2,  id:'ch02', title:'整式与因式分解',     file:'ch02-polynomials'},
+        {number:3,  id:'ch03', title:'分式与根式',        file:'ch03-fractions-radicals'},
+        {number:4,  id:'ch04', title:'一元一次方程',      file:'ch04-linear-equations'},
+        {number:5,  id:'ch05', title:'二元一次方程组',     file:'ch05-systems-of-equations'},
+        {number:6,  id:'ch06', title:'一元一次不等式',     file:'ch06-linear-inequalities'},
+        {number:7,  id:'ch07', title:'一元二次方程',      file:'ch07-quadratic-equations'},
+        {number:8,  id:'ch08', title:'平面直角坐标系',     file:'ch08-coordinate-plane'},
+        {number:9,  id:'ch09', title:'一次函数',          file:'ch09-linear-functions'},
+        {number:10, id:'ch10', title:'反比例函数',        file:'ch10-inverse-proportion'},
+        {number:11, id:'ch11', title:'二次函数',          file:'ch11-quadratic-functions'},
+        {number:12, id:'ch12', title:'线与角',            file:'ch12-lines-and-angles'},
+        {number:13, id:'ch13', title:'三角形',            file:'ch13-triangles'},
+        {number:14, id:'ch14', title:'勾股定理',          file:'ch14-pythagorean-theorem'},
+        {number:15, id:'ch15', title:'四边形',            file:'ch15-quadrilaterals'},
+        {number:16, id:'ch16', title:'相似与三角函数',     file:'ch16-similarity-trig'},
+        {number:17, id:'ch17', title:'圆',               file:'ch17-circles'},
+        {number:18, id:'ch18', title:'图形变换',          file:'ch18-transformations'},
+        {number:19, id:'ch19', title:'统计',             file:'ch19-statistics'},
+        {number:20, id:'ch20', title:'概率',             file:'ch20-probability'}
+    ];
+    </script>
+
+    <script src="app.js"></script>
+</body>
+</html>

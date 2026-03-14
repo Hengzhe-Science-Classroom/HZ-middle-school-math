@@ -12,49 +12,49 @@ Part of [Hengzhe's Science Classroom](https://hengzhe-science-classroom.github.i
 
 | # | Topic | Sections | Visualizations | Exercises |
 |---|-------|----------|----------------|-----------|
-| 0 | 有理数 (Rational Numbers) | 5 | ~5 | ~25 |
-| 1 | 实数 (Real Numbers) | 4 | ~4 | ~20 |
-| 2 | 整式与因式分解 (Polynomials & Factoring) | 5 | ~5 | ~25 |
-| 3 | 分式与根式 (Fractions & Radicals) | 4 | ~4 | ~20 |
+| 0 | 有理数 (Rational Numbers) | 5 | 5 | 24 |
+| 1 | 实数 (Real Numbers) | 3 | 3 | 14 |
+| 2 | 整式与因式分解 (Polynomials & Factoring) | 4 | 5 | 20 |
+| 3 | 分式与根式 (Fractions & Radicals) | 3 | 4 | 15 |
 
 ### Part B: 方程与不等式 (Equations & Inequalities)
 
 | # | Topic | Sections | Visualizations | Exercises |
 |---|-------|----------|----------------|-----------|
-| 4 | 一元一次方程 (Linear Equations) | 5 | ~5 | ~25 |
-| 5 | 二元一次方程组 (Systems of Equations) | 4 | ~5 | ~20 |
-| 6 | 一元一次不等式 (Linear Inequalities) | 4 | ~4 | ~20 |
-| 7 | 一元二次方程 (Quadratic Equations) | 5 | ~5 | ~25 |
+| 4 | 一元一次方程 (Linear Equations) | 3 | 3 | 15 |
+| 5 | 二元一次方程组 (Systems of Equations) | 3 | 3 | 15 |
+| 6 | 一元一次不等式 (Linear Inequalities) | 3 | 3 | 15 |
+| 7 | 一元二次方程 (Quadratic Equations) | 3 | 3 | 15 |
 
 ### Part C: 函数 (Functions)
 
 | # | Topic | Sections | Visualizations | Exercises |
 |---|-------|----------|----------------|-----------|
-| 8 | 平面直角坐标系 (Coordinate Plane) | 4 | ~5 | ~20 |
-| 9 | 一次函数 (Linear Functions) | 5 | ~5 | ~25 |
-| 10 | 反比例函数 (Inverse Proportional) | 4 | ~4 | ~20 |
-| 11 | 二次函数 (Quadratic Functions) | 5 | ~6 | ~25 |
+| 8 | 平面直角坐标系 (Coordinate Plane) | 3 | 4 | 15 |
+| 9 | 一次函数 (Linear Functions) | 4 | 5 | 20 |
+| 10 | 反比例函数 (Inverse Proportional) | 3 | 3 | 15 |
+| 11 | 二次函数 (Quadratic Functions) | 4 | 5 | 20 |
 
 ### Part D: 几何 (Geometry)
 
 | # | Topic | Sections | Visualizations | Exercises |
 |---|-------|----------|----------------|-----------|
-| 12 | 线与角 (Lines & Angles) | 5 | ~5 | ~25 |
-| 13 | 三角形 (Triangles) | 5 | ~6 | ~25 |
-| 14 | 勾股定理 (Pythagorean Theorem) | 4 | ~5 | ~20 |
-| 15 | 四边形 (Quadrilaterals) | 5 | ~5 | ~25 |
-| 16 | 相似与三角函数 (Similarity & Trig) | 5 | ~5 | ~25 |
-| 17 | 圆 (Circles) | 5 | ~6 | ~25 |
+| 12 | 线与角 (Lines & Angles) | 3 | 5 | 14 |
+| 13 | 三角形 (Triangles) | 3 | 3 | 15 |
+| 14 | 勾股定理 (Pythagorean Theorem) | 3 | 3 | 14 |
+| 15 | 四边形 (Quadrilaterals) | 3 | 3 | 16 |
+| 16 | 相似与三角函数 (Similarity & Trig) | 3 | 3 | 15 |
+| 17 | 圆 (Circles) | 3 | 3 | 15 |
 
 ### Part E: 变换与数据 (Transformations & Data)
 
 | # | Topic | Sections | Visualizations | Exercises |
 |---|-------|----------|----------------|-----------|
-| 18 | 图形变换 (Transformations) | 4 | ~5 | ~20 |
-| 19 | 统计 (Statistics) | 4 | ~5 | ~20 |
-| 20 | 概率 (Probability) | 4 | ~5 | ~20 |
+| 18 | 图形变换 (Transformations) | 3 | 4 | 15 |
+| 19 | 统计 (Statistics) | 3 | 3 | 14 |
+| 20 | 概率 (Probability) | 3 | 5 | 16 |
 
-| | **Total** | **21 chapters** | **97 sections** | **~105** | **~475** |
+| | **Total** | **21 chapters** | **68 sections** | **79 visualizations** | **337 exercises** |
 
 ## Features
 
@@ -84,7 +84,3 @@ Or just visit the [live app](https://hengzhe-science-classroom.github.io/HZ-midd
 ## License
 
 Educational use. Free & open source.
-
-## Status
-
-Under Development
